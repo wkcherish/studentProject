@@ -12,6 +12,6 @@ class AdminService:
         result = db_session.execute(query).scalars().first()
         if not result:
             raise UserNotFoundException("用户不存在")
-        if result.password != admin.password:
+        if result.password_check(admin.password) is False:
             raise PasswordNotMatchException("身份验证未通过")
         return result
