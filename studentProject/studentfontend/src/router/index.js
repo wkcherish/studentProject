@@ -11,6 +11,11 @@ const router = createRouter({
             children: [
                 {path: 'home', name: 'Home', component: () => import('@/views/manager/Home.vue')},
             ]
+        },
+        {
+            path: '/login',
+            name: 'Login',
+            component: () => import('@/views/Login.vue')
         }
     ]
 })
