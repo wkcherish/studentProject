@@ -2,6 +2,7 @@
 # -*- coding:utf-8 -*-
 # Author: Zachary
 from fastapi import FastAPI
+
 app = FastAPI()
 
-from studentbackend.api import adminApi
+from ..api import adminApi, exceptionHandler
