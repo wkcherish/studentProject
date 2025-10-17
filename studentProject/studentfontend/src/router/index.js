@@ -14,6 +14,11 @@ const router = createRouter({
                     name: 'Home',
                     component: () => import('@/views/manager/Home.vue'),
                     meta: {requiresAuth: true}
+                },{
+                    path: 'course',
+                    name: 'Course',
+                    component: () => import('@/views/manager/Course.vue'),
+                    meta: {requiresAuth: true}
                 },
             ]
         },

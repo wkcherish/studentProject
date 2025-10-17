@@ -19,12 +19,28 @@
             router
             style="border: none"
             :default-active="$route.path"
-            :default-openeds="['/home']"
+            :default-openeds="['/home','2']"
         >
           <el-menu-item index="/home">
             <el-icon><HomeFilled /></el-icon>
             <span>系统首页</span>
           </el-menu-item>
+
+          <el-sub-menu index="2">
+            <template #title>
+              <el-icon>
+                <Memo/>
+              </el-icon>
+              <span>课程管理</span>
+            </template>
+            <el-menu-item index="/course">
+              <el-icon>
+                <Document/>
+              </el-icon>
+              <span>课程信息</span>
+            </el-menu-item>
+          </el-sub-menu>
+
           <el-menu-item index="/person">
             <el-icon><User /></el-icon>
             <span>个人资料</span>
@@ -46,6 +62,7 @@
 
 <script setup>
 import { useRoute } from 'vue-router'
+import {Document} from "@element-plus/icons-vue";
 const $route = useRoute()
 console.log($route.path)
 
