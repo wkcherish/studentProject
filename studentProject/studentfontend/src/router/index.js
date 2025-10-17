@@ -9,7 +9,12 @@ const router = createRouter({
             component: () => import('@/views/Manager.vue'),
             redirect: '/home',
             children: [
-                {path: 'home', name: 'Home', component: () => import('@/views/manager/Home.vue')},
+                {
+                    path: 'home',
+                    name: 'Home',
+                    component: () => import('@/views/manager/Home.vue'),
+                    meta: {requiresAuth: true}
+                },
             ]
         },
         {
@@ -18,6 +23,16 @@ const router = createRouter({
             component: () => import('@/views/Login.vue')
         }
     ]
+});
+
+router.beforeEach((to, from, next) => {
+    const requiresAuth = to.matched.some(record => record.meta.requiresAuth);
+    const user = JSON.parse(localStorage.getItem('student-user'));
+    if (requiresAuth && !user) {  // 如果目标路由需要认证,并且用户未登录
+        next('/login');   // 跳转到登录页面
+    } else {
+        next();   // 如果目标路由不需要认证,或者用户已登录,则正常导航到目标路由
+    }
 })
 
 export default router

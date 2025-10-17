@@ -6,3 +6,7 @@ class UserNotFoundException(Exception):
 class PasswordNotMatchException(Exception):
     def __init__(self, message: str):
         self.message = message
+
+class TokenException(Exception):
+    def __init__(self, message: str):
+        self.message = message

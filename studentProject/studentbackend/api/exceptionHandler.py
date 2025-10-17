@@ -5,7 +5,13 @@ from ..api import app
 from fastapi import Request
 
 from ..common.result import Result
-from ..exception.customException import UserNotFoundException, PasswordNotMatchException
+from ..exception.customException import UserNotFoundException, PasswordNotMatchException, TokenException
+
+
+@app.exception_handler(Exception)
+async def exception_handler(request: Request, exc: Exception):
+    result = Result.error(code="500", msg=str(exc))
+    return JSONResponse(status_code=500, content=jsonable_encoder(result))
 
 
 @app.exception_handler(UserNotFoundException)
@@ -16,5 +22,11 @@ async def user_not_fount_exception_handler(request: Request, exc: UserNotFoundEx
 
 @app.exception_handler(PasswordNotMatchException)
 async def password_not_fount_exception_handler(request: Request, exc: PasswordNotMatchException):
+    result = Result.error(code="401", msg=exc.message)
+    return JSONResponse(status_code=401, content=jsonable_encoder(result))
+
+
+@app.exception_handler(TokenException)
+async def token_exception_handler(request: Request, exc: TokenException):
     result = Result.error(code="401", msg=exc.message)
     return JSONResponse(status_code=401, content=jsonable_encoder(result))

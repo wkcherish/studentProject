@@ -1,5 +1,6 @@
 from sqlalchemy import select
 
+from ..common.auth import auth_handler
 from ..exception.customException import UserNotFoundException, PasswordNotMatchException
 from ..model import Session
 from ..model.admin import Admin, AdminModel
@@ -12,6 +13,6 @@ class AdminService:
         result = db_session.execute(query).scalars().first()
         if not result:
             raise UserNotFoundException("用户不存在")
-        if result.password_check(admin.password) is False:
+        if not auth_handler.verify_password(admin.password, result.password):
             raise PasswordNotMatchException("身份验证未通过")
         return result
