@@ -1,9 +1,11 @@
 <template>
   <div>
     <div class="card" style="margin-bottom: 10px">
-      <el-input style="width: 260px" v-model="data.name" placeholder="请输入要查询的课程名称" :prefix-icon="Search"/>
+      <el-input  style="width: 260px" v-model="data.name" placeholder="请输入要查询的课程名称" :prefix-icon="Search"/>
+      <el-input style=" margin-left:10px;width: 260px" v-model="data.number" placeholder="请输入课程编码" :prefix-icon="Search"/>
+      <el-input  style="margin-left:10px;width: 260px" v-model="data.teacher" placeholder="请输入任课老师" :prefix-icon="Search"/>
       <el-button type="primary" style="margin: 0 0 0 10px" plain @click="load">查询</el-button>
-      <el-button type="info" plain @click="reset">重置</el-button>
+      <el-button type="info" plain @click="reset" style="margin-left:10px">重置</el-button>
     </div>
 
     <div class="card" style="margin-bottom: 10px">
@@ -43,6 +45,8 @@ import request from "@/utils/request"
 
 const data = reactive({
   name: '',
+  number :'',
+  teacher:'',
   tableData: [],
   total:0,
   pageNum: 1,
@@ -55,7 +59,9 @@ const load=()=>{
     params:{
       pageNum:data.pageNum,
       pageSize:data.pageSize,
-      name:data.name
+      name:data.name,
+      number:data.number,
+      teacher:data.teacher,
     }
   }).then(res=>{
     data.tableData = res.data?.list || []
@@ -73,6 +79,8 @@ const handleCurrentChange = ()=>{
 }
 const reset = ()=>{
   data.name = ''
+  data.number=''
+  data.teacher=''
   load()
 }
 </script>

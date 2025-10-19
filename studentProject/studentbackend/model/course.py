@@ -1,3 +1,4 @@
+from pydantic import BaseModel
 from sqlalchemy import Integer, String
 from sqlalchemy.orm import Mapped, mapped_column
 
@@ -11,3 +12,8 @@ class Course(Base):
     description: Mapped[str] = mapped_column(String(255), nullable=False)
     periods: Mapped[str] = mapped_column(String(255), nullable=False)
     teacher: Mapped[str] = mapped_column(String(255), nullable=False)
+
+class CourseSearch(BaseModel):
+    name:str | None
+    number:str | None
+    teacher:str | None
