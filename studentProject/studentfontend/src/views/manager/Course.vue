@@ -2,8 +2,8 @@
   <div>
     <div class="card" style="margin-bottom: 10px">
       <el-input style="width: 260px" v-model="data.name" placeholder="请输入要查询的课程名称" :prefix-icon="Search"/>
-      <el-button type="primary" style="margin: 0 0 0 10px" plain>查询</el-button>
-      <el-button type="info" plain>重置</el-button>
+      <el-button type="primary" style="margin: 0 0 0 10px" plain @click="load">查询</el-button>
+      <el-button type="info" plain @click="reset">重置</el-button>
     </div>
 
     <div class="card" style="margin-bottom: 10px">
@@ -54,7 +54,8 @@ const load=()=>{
   request.get('/course/selectPage',{
     params:{
       pageNum:data.pageNum,
-      pageSize:data.pagesize,
+      pageSize:data.pageSize,
+      name:data.name
     }
   }).then(res=>{
     data.tableData = res.data?.list || []
@@ -70,5 +71,8 @@ const handleCurrentChange = ()=>{
   // 翻页的时候重新加载数据
   load()
 }
-
+const reset = ()=>{
+  data.name = ''
+  load()
+}
 </script>

@@ -1,3 +1,5 @@
+from typing import Optional
+
 from fastapi import APIRouter, Query, Depends
 
 from ..api import app
@@ -12,9 +14,10 @@ course_router = APIRouter(prefix="/course")
 @course_router.get("/selectPage", response_model=ResultModel)
 async def select_page(page: int = Query(1, ge=1, alias="pageNum", description="Page number"),
                       size: int = Query(5, gt=0, le=100, alias="pageSize", description="Page size"),
+                      name:Optional[str]=Query(None, description="Course name"),
                       db_session: Session = Depends(get_db_session)):
     pageInfo = PageHelper.startPage(page, size)
-    course_list = CourseService.select_page(db_session)
+    course_list = CourseService.select_page(name,db_session)
     result = Result.success(pageInfo.of(course_list))
     return result
 

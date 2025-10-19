@@ -8,7 +8,9 @@ class CourseService:
 
     @staticmethod
     # 实现查询功能
-    def select_page(db_session: Session):
+    def select_page(name:str,db_session: Session):
         query = select(Course).order_by(desc(Course.id))
+        if name:
+            query = query.where(Course.name.like(f'%{name}%'))
         result = db_session.execute(query).scalars().all()
         return result
