@@ -8,6 +8,7 @@
 
     <div class="card" style="margin-bottom: 10px">
       <div>
+<!--plain这个作用的就是实现透明标签在鼠标经过的时候有颜色-->
         <el-button type="primary" style="margin-bottom: 5px" plain>新增</el-button>
       </div>
       <div>
@@ -29,27 +30,45 @@
     </div>
 
     <div class="card">
-      <el-pagination background layout="prev, pager, next" :total="1000"/>
+      <el-pagination v-model:current-page="data.pageNum" v-model:page-size="data.pageSize"
+                     @current-change="handleCurrentChange" background layout="prev, pager, next" :total="data.total"/>
     </div>
   </div>
 </template>
 
 <script setup>
-import {reactive} from "vue";
-import {Search} from "@element-plus/icons-vue";
+import {reactive} from "vue"
+import {Search} from "@element-plus/icons-vue"
+import request from "@/utils/request"
 
 const data = reactive({
   name: '',
-  tableData: [
-    {id: 1, name: '大学英语', number: '001', description: '大学英语不想学-6学分', periods: '36课时', teacher: '张三'},
-    {id: 2, name: '高等数学', number: '002', description: '高等数学好难学-4学分', periods: '24课时', teacher: '李四'},
-    {id: 3, name: '必修物理', number: '003', description: '必修物理有难度-2学分', periods: '24课时', teacher: '王五'},
-    {id: 4, name: '思想政治', number: '004', description: '思想政治必修课-4学分', periods: '18课时', teacher: '赵六'},
-    {id: 5, name: '微机原理', number: '005', description: '微机原理很基础-3学分', periods: '24课时', teacher: '钱七'},
-    {id: 6, name: '通信原理', number: '006', description: '通信原理很难懂-4学分', periods: '24课时', teacher: '孙八'},
-    {id: 7, name: '离散数学', number: '007', description: '离散数学很离散-2学分', periods: '18课时', teacher: '周九'},
-    {id: 8, name: '工程制图', number: '008', description: '工程制图好有趣-3学分', periods: '24课时', teacher: '吴十'},
-  ],
+  tableData: [],
+  total:0,
+  pageNum: 1,
+  pageSize:5
 })
+
+// 进行请求加载
+const load=()=>{
+  request.get('/course/selectPage',{
+    params:{
+      pageNum:data.pageNum,
+      pageSize:data.pagesize,
+    }
+  }).then(res=>{
+    data.tableData = res.data?.list || []
+    data.total = res.data?.total || 0
+  })
+}
+
+//加载一次,获取课程数据
+load()
+
+// 按键一案就行改变页码界面
+const handleCurrentChange = ()=>{
+  // 翻页的时候重新加载数据
+  load()
+}
 
 </script>
