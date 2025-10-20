@@ -17,3 +17,13 @@ class CourseSearch(BaseModel):
     name:str | None
     number:str | None
     teacher:str | None
+
+class CourseBase(BaseModel):
+    name:str
+    number:str
+    description:str
+    periods:str
+    teacher:str
+
+class CourseCreate(CourseBase):
+    ...

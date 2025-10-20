@@ -1,7 +1,8 @@
 from sqlalchemy import desc, select
 
+from ..exception.customException import CourseExistException
 from ..model import Session
-from ..model.course import Course, CourseSearch
+from ..model.course import Course, CourseSearch, CourseCreate
 
 
 class CourseService:
@@ -18,3 +19,16 @@ class CourseService:
             query = query.where(Course.teacher.like(f'%{course_search.teacher}%'))
         result = db_session.execute(query).scalars().all()
         return result
+
+    # 实现对新增功能的判断
+    @staticmethod
+    def add_course(course: CourseCreate, db_session: Session):
+        query = select(Course).where(Course.name== course.name)
+        exist_course:Course = db_session.execute(query).scalars().all()
+        if exist_course:
+            raise CourseExistException("课程名已存在")
+        # 把CourseCreate字段作为字典传给Course
+        course=Course(**course.dict())
+        db_session.add(course)
+        db_session.commit()
+        return course

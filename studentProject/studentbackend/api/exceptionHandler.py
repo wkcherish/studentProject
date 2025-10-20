@@ -5,7 +5,8 @@ from ..api import app
 from fastapi import Request
 
 from ..common.result import Result
-from ..exception.customException import UserNotFoundException, PasswordNotMatchException, TokenException
+from ..exception.customException import UserNotFoundException, PasswordNotMatchException, TokenException, \
+    CourseExistException
 
 
 @app.exception_handler(Exception)
@@ -30,3 +31,8 @@ async def password_not_fount_exception_handler(request: Request, exc: PasswordNo
 async def token_exception_handler(request: Request, exc: TokenException):
     result = Result.error(code="401", msg=exc.message)
     return JSONResponse(status_code=401, content=jsonable_encoder(result))
+
+@app.exception_handler(CourseExistException)
+async def course_exist_exception_handler(request: Request, exc: CourseExistException):
+    result = Result.error(code="400", msg=exc.message)
+    return JSONResponse(status_code=400, content=jsonable_encoder(result))

@@ -10,3 +10,7 @@ class PasswordNotMatchException(Exception):
 class TokenException(Exception):
     def __init__(self, message: str):
         self.message = message
+
+class CourseExistException(Exception):
+    def __init__(self, message: str):
+        self.message = message

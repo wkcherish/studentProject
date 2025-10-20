@@ -11,7 +11,7 @@
     <div class="card" style="margin-bottom: 10px">
       <div>
 <!--plain这个作用的就是实现透明标签在鼠标经过的时候有颜色-->
-        <el-button type="primary" style="margin-bottom: 5px" plain>新增</el-button>
+        <el-button type="primary" style="margin-bottom: 5px" @click="handleAdd" plain>新增</el-button>
       </div>
       <div>
         <el-table :data="data.tableData" stripe style="width: 100%">
@@ -36,13 +36,42 @@
                      @current-change="handleCurrentChange" background layout="prev, pager, next" :total="data.total"/>
     </div>
   </div>
+  <el-dialog width="35%" v-model="data.formVisible" title="课程信息">
+    <el-form :model="data.form" label-width="100px" label-position="right" style="padding-right: 45px">
+      <el-form-item label="课程名称">
+        <el-input v-model="data.form.name" autocomplete="off" />
+      </el-form-item>
+      <el-form-item label="课程编号">
+        <el-input v-model="data.form.number" autocomplete="off" />
+      </el-form-item>
+      <el-form-item label="课程描述">
+        <el-input v-model="data.form.description" autocomplete="off" />
+      </el-form-item>
+      <el-form-item label="课时">
+        <el-input v-model="data.form.periods" autocomplete="off" />
+      </el-form-item>
+      <el-form-item label="任课老师">
+        <el-input v-model="data.form.teacher" autocomplete="off" />
+      </el-form-item>
+    </el-form>
+    <template #footer>
+      <span class="dialog-footer">
+        <el-button @click="data.formVisible=false" plain>取消</el-button>
+        <el-button type="primary" @click="save" plain>
+          保存
+        </el-button>
+      </span>
+    </template>
+  </el-dialog>
 </template>
 
 <script setup>
 import {reactive} from "vue"
 import {Search} from "@element-plus/icons-vue"
 import request from "@/utils/request"
+import {ElMessage} from "element-plus"
 
+// reactive()是vue的一个响应式函数
 const data = reactive({
   name: '',
   number :'',
@@ -50,7 +79,9 @@ const data = reactive({
   tableData: [],
   total:0,
   pageNum: 1,
-  pageSize:5
+  pageSize:5,
+  formVisible: false,
+  form:{}
 })
 
 // 进行请求加载
@@ -82,5 +113,24 @@ const reset = ()=>{
   data.number=''
   data.teacher=''
   load()
+}
+// 点击新增,弹出对话框
+const handleAdd=()=>{
+  data.formVisible = true
+  data.form={}
+}
+// 实现表单的保存
+const save = ()=>{
+  request.post('/course/add',data.form).then(res=>{
+    if(res.code === '200'){
+      ElMessage.success('新增成功')
+      data.formVisible = false
+      load()
+  }else{
+      ElMessage.error(res.msg)
+    }
+}).catch(err=>{
+  ElMessage.error(err.response?.data?.msg || err.message)
+  })
 }
 </script>
