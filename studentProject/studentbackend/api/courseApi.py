@@ -6,7 +6,7 @@ from ..api import app
 from ..common.pageHelper import PageHelper
 from ..common.result import ResultModel, Result
 from ..model import Session, get_db_session
-from ..model.course import Course, CourseSearch, CourseCreate
+from ..model.course import Course, CourseSearch, CourseCreate, CourseUpdate
 from ..service.courseService import CourseService
 
 # 课程管理使用course开头
@@ -31,6 +31,13 @@ async def add(course:CourseCreate, db_session: Session = Depends(get_db_session)
     CourseService.add_course(course,db_session)
     result=Result.success()
     return result
+
+# 实现编辑功能
+@course_router.put("/update", response_model=ResultModel)
+async def update_by_id(course:CourseUpdate,db_session: Session = Depends(get_db_session)):
+   CourseService.update_by_id(course,db_session)
+   result=Result.success()
+   return result
 
 # 给app进行注册
 app.include_router(course_router)

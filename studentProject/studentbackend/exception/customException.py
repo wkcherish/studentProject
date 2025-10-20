@@ -14,3 +14,7 @@ class TokenException(Exception):
 class CourseExistException(Exception):
     def __init__(self, message: str):
         self.message = message
+
+class CourseNotExistException(Exception):
+    def __init__(self, message: str):
+        self.message = message

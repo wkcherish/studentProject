@@ -27,3 +27,6 @@ class CourseBase(BaseModel):
 
 class CourseCreate(CourseBase):
     ...
+
+class CourseUpdate(CourseBase):
+    id:int

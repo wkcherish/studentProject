@@ -10,7 +10,7 @@
 
     <div class="card" style="margin-bottom: 10px">
       <div>
-<!--plain这个作用的就是实现透明标签在鼠标经过的时候有颜色-->
+        <!--plain这个作用的就是实现透明标签在鼠标经过的时候有颜色-->
         <el-button type="primary" style="margin-bottom: 5px" @click="handleAdd" plain>新增</el-button>
       </div>
       <div>
@@ -23,7 +23,8 @@
           <el-table-column prop="teacher" label="任课教师"/>
           <el-table-column label="操作" align="center">
             <template #default="scope">
-              <el-button type="primary" size="small" plain>编辑</el-button>
+<!--          通过scope.row实现拿取一行的内容-->
+              <el-button type="primary" size="small" plain @click="handleEdit(scope.row)">编辑</el-button>
               <el-button type="danger" size="small" plain>删除</el-button>
             </template>
           </el-table-column>
@@ -121,16 +122,27 @@ const handleAdd=()=>{
 }
 // 实现表单的保存
 const save = ()=>{
-  request.post('/course/add',data.form).then(res=>{
-    if(res.code === '200'){
-      ElMessage.success('新增成功')
+  request.request({
+    // url:data.form.id?编辑:新增
+    url:data.form.id?'/course/update':'/course/add',
+    method:data.form.id?'put':'post',
+    data:data.form
+  }).then(res=>{
+    if(res.code==='200'){
+      ElMessage.success('操作成功')
       data.formVisible = false
       load()
-  }else{
+    }else {
       ElMessage.error(res.msg)
     }
-}).catch(err=>{
-  ElMessage.error(err.response?.data?.msg || err.message)
+  }).catch(err=>{
+    ElMessage.error(err.response?.data?.msg || err.message)
   })
+}
+
+// 实现编辑功能
+const handleEdit=(row)=>{
+  data.form=JSON.parse(JSON.stringify(row))
+  data.formVisible=true
 }
 </script>

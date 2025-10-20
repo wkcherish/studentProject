@@ -1,6 +1,8 @@
+from fastapi.encoders import jsonable_encoder
 from sqlalchemy import desc, select
 
-from ..exception.customException import CourseExistException
+from ..common.utils import set_attrs
+from ..exception.customException import CourseExistException, CourseNotExistException
 from ..model import Session
 from ..model.course import Course, CourseSearch, CourseCreate
 
@@ -32,3 +34,15 @@ class CourseService:
         db_session.add(course)
         db_session.commit()
         return course
+
+    # 实现编辑功能
+    @staticmethod
+    def update_by_id(course:Course,db_session: Session):
+        query = select(Course).where(Course.id == course.id)
+        # 判断存不存在
+        exist_course:Course = db_session.execute(query).scalars()
+        if not exist_course:
+            raise CourseNotExistException('课程不存在')
+        set_attrs(exist_course,jsonable_encoder(course))
+        db_session.commit()
+        return exist_course
