@@ -4,7 +4,7 @@ from sqlalchemy import desc, select
 from ..common.utils import set_attrs
 from ..exception.customException import CourseExistException, CourseNotExistException
 from ..model import Session
-from ..model.course import Course, CourseSearch, CourseCreate
+from ..model.course import Course, CourseSearch, CourseCreate, CourseUpdate
 
 
 class CourseService:
@@ -37,12 +37,24 @@ class CourseService:
 
     # 实现编辑功能
     @staticmethod
-    def update_by_id(course:Course,db_session: Session):
-        query = select(Course).where(Course.id == course.id)
-        # 判断存不存在
-        exist_course:Course = db_session.execute(query).scalars()
-        if not exist_course:
-            raise CourseNotExistException('课程不存在')
-        set_attrs(exist_course,jsonable_encoder(course))
+    def update_by_id(course: CourseUpdate, db_session: Session):
+        exist_course: Course = check_course_exist(course.id, db_session)
+        set_attrs(exist_course, jsonable_encoder(course))
         db_session.commit()
         return exist_course
+
+    # 实现删除功能
+    @staticmethod
+    def delete_by_id(id: int, db_session: Session):
+        exist_course: Course = check_course_exist(id, db_session)
+        db_session.delete(exist_course)
+        db_session.commit()
+        return exist_course
+
+# 封装查询数据库是否存在要添加课程信息的函数
+def check_course_exist(course_id: int, db_session: Session):
+    query = select(Course).where(Course.id == course_id)
+    exist_course: Course = db_session.execute(query).scalar()
+    if not exist_course:
+        raise CourseNotExistException("课程不存在")
+    return exist_course

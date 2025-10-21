@@ -39,5 +39,12 @@ async def update_by_id(course:CourseUpdate,db_session: Session = Depends(get_db_
    result=Result.success()
    return result
 
+# 实现删除功能
+@course_router.delete("/delete/{id}", response_model=ResultModel)
+async def delete(id: int, db_session: Session = Depends(get_db_session)):
+    CourseService.delete_by_id(id, db_session)
+    result = Result.success()
+    return result
+
 # 给app进行注册
 app.include_router(course_router)

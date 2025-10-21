@@ -25,7 +25,7 @@
             <template #default="scope">
 <!--          通过scope.row实现拿取一行的内容-->
               <el-button type="primary" size="small" plain @click="handleEdit(scope.row)">编辑</el-button>
-              <el-button type="danger" size="small" plain>删除</el-button>
+              <el-button type="danger" size="small" plain @click="handleDelete(scope.row.id)">删除</el-button>
             </template>
           </el-table-column>
         </el-table>
@@ -145,4 +145,22 @@ const handleEdit=(row)=>{
   data.form=JSON.parse(JSON.stringify(row))
   data.formVisible=true
 }
+
+// 实现删除功能
+const handleDelete = (id) => {
+  ElMessageBox.confirm('删除后内容将无法恢复，您确认删除嘛？', '删除确认', {type: 'warning'}).then(res => {
+    request.delete('/course/delete/' + id).then(res => {
+      if (res.code === '200') {
+        ElMessage.success('删除成功')
+        load()
+      } else {
+        ElMessage.error(res.msg)
+      }
+    })
+  }).catch(err => {
+    ElMessage.error(err.response?.data?.msg || err.message)
+  })
+
+}
+
 </script>
