@@ -23,3 +23,8 @@ class Admin(Base):
 class AdminModel(BaseModel):
     username: str
     password: str
+
+class AdminLoginResponse(BaseModel):
+    id: int
+    name: str
+    role: int
