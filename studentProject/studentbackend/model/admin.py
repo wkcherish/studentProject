@@ -13,6 +13,8 @@ class Admin(Base):
     id: Mapped[int] = mapped_column(Integer, primary_key=True, nullable=False)
     username: Mapped[str] = mapped_column(String(255), nullable=False)
     password: Mapped[str] = mapped_column(String(255), nullable=False)
+    name: Mapped[str] = mapped_column(String(255), nullable=False)
+    role: Mapped[str] = mapped_column(Integer, nullable=False)
 
     def password_check(self, password):
         return bcrypt.checkpw(password.encode(), self.password.encode())

@@ -12,6 +12,15 @@
             <el-input show-password style="height: 40px;font-size: 18px" prefix-icon="Lock" v-model="data.form.password"
                       placeholder="请输入密码"/>
           </el-form-item>
+
+<!--          通过单选框的形式增加学生登录的界面-->
+          <el-form-item prop="role">
+            <el-radio-group size="medium" v-model="data.form.role" >
+              <el-radio-button style="margin-left: 70px" label="管理员" value="ADMIN" />
+              <el-radio-button style="margin-left: 50px" label="学生" value="STUDENT" />
+            </el-radio-group>
+          </el-form-item>
+
           <el-form-item>
             <el-button type="primary" style="width: 100%;font-size: 18px" @click="login">登 录</el-button>
           </el-form-item>
@@ -32,7 +41,10 @@ import router from "@/router";
 
 
 const data = reactive({
-  form: {}
+  form: {
+    // 默认进入网页的时候就是选择的是管理员
+    role:'ADMIN'
+  }
 })
 
 const rules = reactive({
