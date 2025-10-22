@@ -34,7 +34,7 @@ const data = reactive({
   form: {}
 })
 
-const register = reactive({
+const rules = reactive({
   username: [
     {required: true, message: '请输入账号', trigger: 'blur'}
   ],
@@ -45,7 +45,7 @@ const register = reactive({
 // 实现响应式
 const formRef = ref()
 
-const login = () => {
+const register = () => {
   formRef.value.validate((valid) => {
     if (valid) {
       request.post('/register', data.form).then(res => {
