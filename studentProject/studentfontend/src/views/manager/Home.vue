@@ -2,7 +2,7 @@
   <div class="welcome-container">
     <div class="custom-card bg-white shadow rounded p-4 mb-5">
       <h2 class="text-center text-primary">欢迎来到本系统</h2>
-      <p class="text-center mt-3">您好 <span :style="{ color: '#116ca9' }">{{ user.username }}</span>，祝您使用愉快！</p>
+      <p class="text-center mt-3">您好 <span :style="{ color: '#116ca9' }">{{ user.name }}</span>，祝您使用愉快！</p>
     </div>
   </div>
 </template>
