@@ -6,7 +6,7 @@ from sqlalchemy import Integer, String
 from sqlalchemy.orm import Mapped,mapped_column
 from studentbackend.model import Base
 
-
+# 数据库模型
 class Student(Base):
     # 映射数据库中的表的信息
     __tablename__ = 'student'
@@ -20,6 +20,7 @@ class Student(Base):
     avatar:Mapped[str]=mapped_column(String(255),nullable=False)
     role:Mapped[str]=mapped_column(String(255),nullable=False)
 
+# API数据模型
 class StudentBase(BaseModel):
     username:str
     # 设置密码的最小长度,让密码必须是有值的
@@ -45,4 +46,8 @@ class StudentCreate(StudentBase):
 
 class StudentUpdate(StudentBase):
     id:int
+    phone:Optional[str]=None
+    gender:Optional[str]=None
+    birthday:Optional[str]=Field(None)
+    avatar:Optional[str]=Field(None)
 

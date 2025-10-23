@@ -90,7 +90,9 @@ class  StudentService:
         exist_student: Student = check_student_exist(student.id, db_session)
         # 因为数据库中用户的密码无法反解码回原来的密码，所以编辑时需要将密码进行修改一下
         student.password= auth_handler.get_password_hash(student.password)
-        set_attrs(exist_student, jsonable_encoder(student))
+        # 只更新非None的字段,exclude_none=True防止None覆盖数据库中的其他值
+        update_data = jsonable_encoder(student, exclude_none=True)
+        set_attrs(exist_student, update_data)
         db_session.commit()
         return exist_student
 
