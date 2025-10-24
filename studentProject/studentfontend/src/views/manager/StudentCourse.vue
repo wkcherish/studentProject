@@ -18,7 +18,8 @@
           <el-table-column prop="student.username" label="学生学号" align="center"/>
           <el-table-column label="操作" align="center" width="120" >
             <template #default="scope">
-              <el-button type="primary" size="small" plain @click="del(scope.row.id)">退课</el-button>
+              <el-button type="primary" size="small" plain @click="del(scope.row.id)" v-if="user.role==='STUDENT'">退课</el-button>
+              <el-button type="primary" size="small" plain @click="del(scope.row.id)" v-if="user.role==='ADMIN'">删除</el-button>
             </template>
           </el-table-column>
         </el-table>
@@ -39,6 +40,7 @@ import {Search} from "@element-plus/icons-vue";
 import request from "@/utils/request";
 import {ElMessage, ElMessageBox} from "element-plus";
 
+const user = JSON.parse(localStorage.getItem('student-user') || '{}')
 const data = reactive({
   name: '',
   number: '',
@@ -92,7 +94,21 @@ const reset = () => {
   load()
 }
 
-const del=id=>{
-
+const del = (id) => {
+  ElMessageBox.confirm('删除后内容将无法恢复，您确认删除嘛？', '删除确认', {type: 'warning'}).then(res => {
+    request.delete('/studentCourse/delete/' + id).then(res => {
+      if (res.code === '200') {
+        ElMessage.success('操作成功')
+        load()
+      } else {
+        ElMessage.error(res.msg)
+      }
+    })
+  }).catch(err => {
+    if (err.response?.data?.code === '401') {
+      localStorage.removeItem('student-user')
+    }
+    ElMessage.error(err.response?.data?.msg || err.message)
+  })
 }
 </script>

@@ -31,6 +31,11 @@ async def select_page(page: int = Query(1, ge=1, alias="pageNum", description="P
     student_list = StudentCourseService.select_page(student_course_search, db_session)
     return Result.success(pageInfo.of(student_list))
 
+# 已选课程删除功能的实现
+@student_course_router.delete("/delete/{id}", response_model=ResultModel)
+async def delete(id: int, db_session: Session = Depends(get_db_session)):
+    StudentCourseService.delete_by_id(id, db_session)
+    return Result.success()
 
 # 将 student_course_router中定义的所有路由（API端点）添加到主应用 app中
 app.include_router(student_course_router)

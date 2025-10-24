@@ -41,3 +41,19 @@ class StudentCourseService:
             query=query.where(StudentCourse.studentId==student_course_search.studentId)
         result=db_session.execute(query).scalars().all()
         return result
+
+# 已选课程删除功能的实现
+    @staticmethod
+    def delete_by_id(id, db_session):
+        exist_student_course: StudentCourse = check_student_course_exist(id, db_session)
+        db_session.delete(exist_student_course)
+        db_session.commit()
+        return exist_student_course
+
+
+def check_student_course_exist(student_course_id: int, db_session: Session):
+    query = select(StudentCourse).where(StudentCourse.id == student_course_id)
+    exist_student_course: StudentCourse = db_session.execute(query).scalar()
+    if not exist_student_course:
+        raise StudentCourseNotExistException("选课记录不存在")
+    return exist_student_course
