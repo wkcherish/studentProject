@@ -61,6 +61,13 @@
               </el-icon>
               <span>学生选课</span>
             </el-menu-item>
+<!--            每个人都可以看到-->
+            <el-menu-item index="/studentCourse">
+              <el-icon>
+                <Document/>
+              </el-icon>
+              <span>选课记录</span>
+            </el-menu-item>
           </el-sub-menu>
 
           <el-menu-item index="/person" v-if="user.role==='STUDENT'">

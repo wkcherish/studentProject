@@ -1,9 +1,10 @@
 from pydantic import BaseModel
-from sqlalchemy import Integer, String
-from sqlalchemy.orm import Mapped
+from sqlalchemy import Integer, String, ForeignKey
+from sqlalchemy.orm import Mapped, relationship
 from sqlalchemy.testing.schema import mapped_column
 
 from studentbackend.model import Base
+from studentbackend.model.student import Student
 
 
 # 定义了一个名为 StudentCourse的 SQLAlchemy ORM 模型类，用于映射数据库中的 student_course表
@@ -13,8 +14,10 @@ class StudentCourse(Base):
     id:Mapped[int] = mapped_column(Integer, primary_key=True,nullable=False)
     name:Mapped[str] = mapped_column(String(255),nullable=False)
     number:Mapped[str] = mapped_column(String(255),nullable=False)
-    studentId:Mapped[int] = mapped_column("student_id",Integer,nullable=False)
+    studentId:Mapped[int] = mapped_column("student_id",Integer,ForeignKey('student.id') ,nullable=False)
     courseId:Mapped[int] = mapped_column("course_id",Integer,nullable=False)
+    # 要关联的表
+    student:Mapped[Student] =relationship(lazy=False,backref="student_course")
 
 # 创建一个基类
 class StudentCourseBase(BaseModel):
@@ -25,3 +28,8 @@ class StudentCourseBase(BaseModel):
 
 class StudentCourseCreate(StudentCourseBase):
     pass
+
+class StudentCourseSearch(BaseModel):
+    name:str | None
+    number:str | None
+    studentId:int | None
