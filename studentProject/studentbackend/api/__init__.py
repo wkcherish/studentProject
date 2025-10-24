@@ -15,4 +15,4 @@ app.add_middleware(
     allow_headers=["*"],  # 允许的请求头，默认包含常见的Content-Type等，"*"表示所有请求头
 )
 
-from ..api import adminApi, exceptionHandler,courseApi,studentApi,fileApi,studentCourseApi
+from ..api import adminApi, exceptionHandler,courseApi,studentApi,fileApi,studentCourseApi,gradeApi

@@ -33,3 +33,7 @@ class StudentCourseExistException(Exception):
 class StudentCourseNotExistException(Exception):
     def __init__(self, message: str):
         self.message = message
+
+class GradeExistException(Exception):
+    def __init__(self, message: str):
+        self.message = message
