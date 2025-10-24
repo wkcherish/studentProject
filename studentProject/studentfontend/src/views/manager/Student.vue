@@ -22,7 +22,14 @@
           <el-table-column prop="gender" label="性别"/>
           <el-table-column prop="phone" label="手机号"/>
           <el-table-column prop="birthday" label="出生日期"/>
-          <el-table-column prop="avatar" label="头像"/>
+          <el-table-column prop="avatar" label="头像">
+<!--            按行显示-->
+<!--            :preview-src-list="[scope.row.avatar]"实现预览-->
+            <template #default="scope">
+              <el-image v-if="scope.row.avatar" :src="scope.row.avatar" :preview-src-list="[scope.row.avatar]"
+              style="width:40px;height:40px;"></el-image>
+            </template>
+          </el-table-column>
           <el-table-column label="操作" align="center">
             <template #default="scope">
 <!--          通过scope.row实现拿取一行的内容-->
@@ -67,7 +74,14 @@
         <el-date-picker format="YYYY-MM-DD" value-format="YYYY-MM-DD" v-model="data.form.birthday"></el-date-picker>
       </el-form-item>
       <el-form-item label="头像">
-        <el-input v-model="data.form.avatar" autocomplete="off" />
+<!--        成功之后执行一下handleImgUploadSuccess这个函数-->
+       <el-upload action="http://localhost:9090/files/upload" list-type="picture"
+       :on-success="handleImgUploadSuccess">
+<!--         内部封装一个按钮-->
+         <el-button type="primary">
+           上传头像
+         </el-button>
+       </el-upload>
       </el-form-item>
     </el-form>
     <template #footer>
@@ -196,6 +210,10 @@ const handleDelete = (id) => {
     }
     ElMessage.error(err.response?.data?.msg || err.message)
   })
+}
+
+const handleImgUploadSuccess = (res)=>{
+  data.form.avatar = res.data.url
 }
 
 </script>
