@@ -7,8 +7,9 @@
           <div style="font-weight: bold; font-size: 24px; margin-left: 5px">学生信息管理系统</div>
         </div>
       </div>
-      <div style="width: fit-content; padding-right: 10px; display: flex; align-items: center;">
-        <img src="https://cube.elemecdn.com/3/7c/3ea6beec64369c2642b92c6726f1epng.png" alt="" style="width: 40px; height: 40px">
+      <div style="width: fit-content; padding-right: 20px; display: flex; align-items: center;">
+        <img :src="user.avatar ||'https://cube.elemecdn.com/3/7c/3ea6beec64369c2642b92c6726f1epng.png'" alt=""
+             style="width: 40px; height: 40px; border-radius:50%;">
         <span style="margin-left: 5px">{{user.name}}</span>
       </div>
     </div>
@@ -41,18 +42,24 @@
             </el-menu-item>
           </el-sub-menu>
 
-          <el-sub-menu index="3" v-if="user.role==='ADMIN'">
+          <el-sub-menu index="3">
             <template #title>
               <el-icon>
                 <Memo/>
               </el-icon>
               <span>课程管理</span>
             </template>
-            <el-menu-item index="/course">
+            <el-menu-item index="/course" v-if="user.role==='ADMIN'">
               <el-icon>
                 <Document/>
               </el-icon>
               <span>课程信息</span>
+            </el-menu-item>
+            <el-menu-item index="/courseList" v-if="user.role==='STUDENT'">
+              <el-icon>
+                <Document/>
+              </el-icon>
+              <span>学生选课</span>
             </el-menu-item>
           </el-sub-menu>
 

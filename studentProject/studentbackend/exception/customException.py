@@ -25,3 +25,7 @@ class CourseNotExistException(Exception):
 class FileNotFoundException(Exception):
     def __init__(self, message: str):
         self.message = message
+
+class StudentCourseExistException(Exception):
+    def __init__(self, message: str):
+        self.message = message
