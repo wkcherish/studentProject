@@ -16,13 +16,13 @@
       </div>
       <div>
         <el-table :data="data.tableData" stripe style="width: 100%">
-          <el-table-column prop="id" label="ID" width="80"/>
-          <el-table-column prop="username" label="学生学号"/>
-          <el-table-column prop="name" label="学生姓名"/>
-          <el-table-column prop="gender" label="性别"/>
-          <el-table-column prop="phone" label="手机号"/>
-          <el-table-column prop="birthday" label="出生日期"/>
-          <el-table-column prop="avatar" label="头像">
+          <el-table-column prop="id" label="ID" width="80" align="center"/>
+          <el-table-column prop="username" label="学生学号" align="center"/>
+          <el-table-column prop="name" label="学生姓名" align="center"/>
+          <el-table-column prop="gender" label="性别" align="center"/>
+          <el-table-column prop="phone" label="手机号" align="center"/>
+          <el-table-column prop="birthday" label="出生日期" align="center"/>
+          <el-table-column prop="avatar" label="头像" align="center">
 <!--            按行显示-->
 <!--            :preview-src-list="[scope.row.avatar]"实现预览-->
             <template #default="scope">
@@ -203,12 +203,14 @@ const handleDelete = (id) => {
       } else {
         ElMessage.error(res.msg)
       }
+    }).catch(err => {
+      if(err.response?.data?.code==='401') {
+        localStorage.removeItem('student-user')
+      }
+      ElMessage.error(err.response?.data?.msg || err.message)
     })
-  }).catch(err => {
-    if(err.response?.data?.code==='401') {
-      localStorage.removeItem('student-user')
-    }
-    ElMessage.error(err.response?.data?.msg || err.message)
+  }).catch(() => {
+    // 用户点击取消，不做任何处理
   })
 }
 

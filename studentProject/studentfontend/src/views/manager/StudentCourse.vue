@@ -11,12 +11,12 @@
     <div class="card" style="margin-bottom: 10px">
       <div>
         <el-table :data="data.tableData" stripe style="width: 100%">
-          <el-table-column prop="id" label="ID"/>
-          <el-table-column prop="name" label="课程名称"/>
-          <el-table-column prop="number" label="课程编号"/>
-          <el-table-column prop="student.name" label="学生名称" v-if="data.user.role==='ADMIN'"/>
-          <el-table-column prop="student.username" label="学生学号" v-if="data.user.role==='ADMIN'"/>
-          <el-table-column label="操作" align="center" width="180px" >
+          <el-table-column prop="id" label="ID" width="80"/>
+          <el-table-column prop="name" label="课程名称" align="center"/>
+          <el-table-column prop="number" label="课程编号" align="center"/>
+          <el-table-column prop="student.name" label="学生名称" align="center"/>
+          <el-table-column prop="student.username" label="学生学号" align="center"/>
+          <el-table-column label="操作" align="center" width="120" >
             <template #default="scope">
               <el-button type="primary" size="small" plain @click="del(scope.row.id)">退课</el-button>
             </template>
