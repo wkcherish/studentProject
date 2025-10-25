@@ -14,6 +14,10 @@ class AccountLoginResponse(BaseModel):
     name: str
     role: str
     token: str
+    avatar: str | None = None
+    gender: str | None = None
+    phone: str | None = None
+    birthday: str | None = None
     
     class Config:
         from_attributes = True

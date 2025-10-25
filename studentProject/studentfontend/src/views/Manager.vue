@@ -7,7 +7,7 @@
           <div style="font-weight: bold; font-size: 24px; margin-left: 5px">学生信息管理系统</div>
         </div>
       </div>
-      <div style="width: fit-content; padding-right: 20px; display: flex; align-items: center;">
+      <div style="width: fit-content; padding-right: 20px; display: flex; align-items: center; cursor: pointer;" @click="goToProfile" title="点击进入个人资料">
         <img :src="user.avatar ||'https://cube.elemecdn.com/3/7c/3ea6beec64369c2642b92c6726f1epng.png'" alt=""
              style="width: 40px; height: 40px; border-radius:50%;">
         <span style="margin-left: 5px">{{user.name}}</span>
@@ -86,7 +86,7 @@
           </el-sub-menu>
 
 
-          <el-menu-item index="/person" v-if="user.role==='STUDENT'">
+          <el-menu-item index="/person">
             <el-icon><User /></el-icon>
             <span>个人资料</span>
           </el-menu-item>
@@ -106,15 +106,21 @@
 </template>
 
 <script setup>
-import { useRoute } from 'vue-router'
+import { useRoute, useRouter } from 'vue-router'
 import {Document, Management, UserFilled} from "@element-plus/icons-vue";
 const $route = useRoute()
+const $router = useRouter()
 console.log($route.path)
 
 const logout = () => {
   localStorage.removeItem('student-user')
 }
 const user = JSON.parse(localStorage.getItem('student-user') || '{}')
+
+// 点击头像跳转到个人资料页面
+const goToProfile = () => {
+  $router.push('/person')
+}
 </script>
 
 <style scoped>

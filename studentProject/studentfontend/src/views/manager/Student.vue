@@ -74,15 +74,41 @@
       <el-form-item label="出生日期">
         <el-date-picker format="YYYY-MM-DD" value-format="YYYY-MM-DD" v-model="data.form.birthday"></el-date-picker>
       </el-form-item>
+      
+      <!-- 方式1: 点击加号上传头像 -->
       <el-form-item label="头像">
-<!--        成功之后执行一下handleImgUploadSuccess这个函数-->
-       <el-upload action="http://localhost:9090/files/upload" list-type="picture"
-       :on-success="handleImgUploadSuccess">
-<!--         内部封装一个按钮-->
-         <el-button type="primary">
-           上传头像
-         </el-button>
-       </el-upload>
+        <el-upload 
+          class="avatar-upload" 
+          action="http://localhost:9090/files/upload" 
+          :headers="uploadHeaders"
+          :show-file-list="false"
+          :on-success="handleImgUploadSuccess"
+          :on-error="handleUploadError"
+          :before-upload="beforeUpload">
+          <img v-if="data.form.avatar" :src="data.form.avatar" class="avatar">
+          <el-icon v-else class="avatar-upload-icon"><Plus/></el-icon>
+        </el-upload>
+      </el-form-item>
+      
+      <!-- 方式2: 点击按钮上传照片，显示文件信息 -->
+      <el-form-item label="">
+        <el-upload 
+          class="upload-demo"
+          action="http://localhost:9090/files/upload"
+          :headers="uploadHeaders"
+          :on-success="handleFileUploadSuccess"
+          :on-error="handleUploadError"
+          :on-change="handleFileChange"
+          :file-list="data.fileList"
+          :before-upload="beforeUpload"
+          list-type="picture">
+          <el-button type="primary" plain>上传头像</el-button>
+          <template #tip>
+            <div class="el-upload__tip" style="margin-top: 5px;">
+              支持jpg/png格式，文件大小不超过2MB
+            </div>
+          </template>
+        </el-upload>
       </el-form-item>
     </el-form>
     <template #footer>
@@ -97,10 +123,19 @@
 </template>
 
 <script setup>
-import {reactive,ref} from "vue"
-import {Search} from "@element-plus/icons-vue"
+import {reactive,ref,computed} from "vue"
+import {Search,Plus} from "@element-plus/icons-vue"
 import request from "@/utils/request"
 import {ElMessage, ElMessageBox} from "element-plus"
+
+const user = JSON.parse(localStorage.getItem('student-user') || '{}')
+
+// 获取上传headers
+const uploadHeaders = computed(() => {
+  return {
+    'Authorization': `Bearer ${user.token}`
+  }
+})
 
 // reactive()是vue的一个响应式函数
 const data = reactive({
@@ -113,6 +148,7 @@ const data = reactive({
   formVisible: false,
   // 添加默认值,初始化学生的登录密码,后边学生自己修改密码就可以
   form:{password:'123456'},
+  fileList: []
 })
 
 // 进行请求加载
@@ -215,8 +251,78 @@ const handleDelete = (id) => {
   })
 }
 
+// 方式1: 点击加号上传头像
 const handleImgUploadSuccess = (res)=>{
-  data.form.avatar = res.data.url
+  console.log('上传成功返回:', res)
+  if(res.code === '200' && res.data && res.data.url) {
+    data.form.avatar = res.data.url
+    ElMessage.success('头像上传成功')
+  } else {
+    ElMessage.error('头像上传失败')
+  }
+}
+
+// 方式2: 点击按钮上传照片
+const handleFileUploadSuccess=(res, file)=>{
+  console.log('文件上传成功返回:', res)
+  if(res.code === '200' && res.data && res.data.url) {
+    data.form.avatar = res.data.url
+    ElMessage.success('照片上传成功')
+  } else {
+    ElMessage.error('照片上传失败')
+  }
+}
+
+const handleFileChange=(file, fileList)=>{
+  data.fileList = fileList
+}
+
+// 上传前的验证
+const beforeUpload=(file)=>{
+  const isImage = file.type.startsWith('image/')
+  const isLt2M = file.size / 1024 / 1024 < 2
+
+  if (!isImage) {
+    ElMessage.error('只能上传图片文件!')
+    return false
+  }
+  if (!isLt2M) {
+    ElMessage.error('图片大小不能超过 2MB!')
+    return false
+  }
+  return true
+}
+
+// 上传错误处理
+const handleUploadError=(err)=>{
+  console.error('上传失败:', err)
+  ElMessage.error('上传失败，请重试')
 }
 
 </script>
+
+<style scoped>
+.avatar-upload :deep(.el-upload){
+  border:1px dashed #d9d9d9;
+  border-radius: 6px;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+}
+.avatar-upload :deep(.el-upload:hover){
+  border-color: #409eff;
+}
+.el-icon.avatar-upload-icon {
+  font-size: 28px;
+  color: #8c939d;
+  width: 100px;
+  height: 100px;
+  line-height: 100px;
+  text-align: center;
+}
+.avatar {
+  width:100px;
+  height: 100px;
+  display: block;
+}
+</style>

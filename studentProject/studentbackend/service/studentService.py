@@ -28,7 +28,11 @@ class  StudentService:
             username=exist_student.username,
             name=exist_student.name,
             role=exist_student.role,
-            token=token
+            token=token,
+            avatar=exist_student.avatar,
+            gender=exist_student.gender,
+            phone=exist_student.phone,
+            birthday=exist_student.birthday
         )
         return account_login_response
 
