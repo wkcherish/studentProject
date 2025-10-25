@@ -4,3 +4,4 @@ SQLAlchemy==2.0.44
 pyjwt
 passlib[bcrypt]
 werkzeug
+loguru

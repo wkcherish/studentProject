@@ -11,7 +11,7 @@ class Base(DeclarativeBase):
 # mysql+mysqldb://<user>:<password>@<host>[:<port>]/<dbname>
 engine = create_engine(
     f"{MYSQL_DIALECT}://{MYSQL_USER}:{MYSQL_PASSWORD}@{MYSQL_HOST}:{MYSQL_PORT}/{MYSQL_DATABASE}?charset=utf8mb4",
-    echo=True)
+    echo=False)
 
 Base.metadata.create_all(engine)
 Session = sessionmaker(bind=engine)

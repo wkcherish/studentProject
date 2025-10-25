@@ -4,6 +4,7 @@ from fastapi import APIRouter
 from fastapi.params import Depends, Query
 
 from studentbackend.api import app
+from studentbackend.common.log import log
 from studentbackend.common.pageHelper import PageHelper
 from studentbackend.common.result import ResultModel, Result
 from studentbackend.model import Session, get_db_session
@@ -31,12 +32,14 @@ async def select_page(page: int = Query(1, ge=1, alias="pageNum", description="P
     student_search=StudentSearch(username=username,name=name)
     student_list = StudentService.select_page(student_search,db_session)
     result = Result.success(pageInfo.of(student_list))
+    log.info("调用了-查看学生信息的api")
     return result
 
 # 新增功能api的实现
 @student_router.post("/add", response_model=ResultModel)
 async def add(student:StudentCreate, db_session: Session = Depends(get_db_session)):
     await StudentService.add_student(student, db_session)
+    log.success(f"添加了-学生信息:{student.name}")
     return Result.success()
 
 # 实现编辑功能
