@@ -35,11 +35,13 @@ class AuthHandler:
     # 生成token
     def encode_token(self,user_id):
         payload={
-            'exp':datetime.utcnow()+timedelta(days=0,minutes=0,seconds=5),
+            'exp':datetime.utcnow()+timedelta(days=1,minutes=0,seconds=0),
             'iat':datetime.utcnow(),
-            'sub':user_id
+            'sub':str(user_id)
         }
-        return jwt.encode(payload,self.secret,algorithm="HS256")
+        token = jwt.encode(payload,self.secret,algorithm="HS256")
+        print(f"生成token: user_id={user_id}, token={token}")
+        return token
 
     # 验证token
     def decode_token(self,token):
@@ -47,10 +49,12 @@ class AuthHandler:
             payload=jwt.decode(token,self.secret,algorithms=["HS256"])
             return payload['sub']
         except jwt.ExpiredSignatureError:
+            print(f"Token过期: {token}")
             raise TokenException("token过期")
-        except jwt.InvalidTokenError:
+        except jwt.InvalidTokenError as e:
+            print(f"无效token: {token}, 错误: {str(e)}")
             raise TokenException("无效token")
 
-    def auth_required(self, auth: HTTPAuthorizationCredentials = Security(security)):
+    def auth_required(self, auth: HTTPAuthorizationCredentials = Security(HTTPBearer())):
         return self.decode_token(auth.credentials)
 auth_handler=AuthHandler()

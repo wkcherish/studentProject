@@ -63,6 +63,7 @@ const login = () => {
     if (valid) {
       request.post('/login', data.form).then(res => {
         if (res.code === '200') {
+          console.log('登录成功，返回数据:', res.data);
           localStorage.setItem('student-user', JSON.stringify(res.data))
           ElMessage.success('登录成功')
           router.push('/home')
@@ -70,6 +71,7 @@ const login = () => {
           ElMessage.error(res.msg)
         }
       }).catch(err => {
+        console.error('登录失败:', err);
         ElMessage.error(err.response?.data?.msg || err.message)
       })
     }

@@ -1,4 +1,4 @@
-import {ElMessage} from 'element-plus'
+import { ElMessage } from 'element-plus'
 import router from '../router'
 import axios from "axios";
 
@@ -13,7 +13,10 @@ request.interceptors.request.use(config => {
     const user = JSON.parse(localStorage.getItem('student-user'))
     config.headers['Content-Type'] = 'application/json;charset=utf-8';
     if (user) {
+        console.log('发送请求，token:', user.token);
         config.headers.Authorization = `Bearer ${user.token}`;
+    } else {
+        console.log('未找到用户信息');
     }
 
     return config

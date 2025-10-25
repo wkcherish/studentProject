@@ -8,12 +8,15 @@ class AccountLogin(BaseModel):
     role:str
 
 # 实现做出响应的类
-class AccountLoginResponse:
-    id:int
-    username:str
-    name:str
-    role:str
-    token:str
+class AccountLoginResponse(BaseModel):
+    id: int
+    username: str
+    name: str
+    role: str
+    token: str
+    
+    class Config:
+        from_attributes = True
 
 class AccountRegister(BaseModel):
     username: str

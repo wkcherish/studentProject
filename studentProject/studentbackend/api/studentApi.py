@@ -4,6 +4,7 @@ from fastapi import APIRouter
 from fastapi.params import Depends, Query
 
 from studentbackend.api import app
+from studentbackend.common.auth import auth_handler
 from studentbackend.common.log import log
 from studentbackend.common.pageHelper import PageHelper
 from studentbackend.common.result import ResultModel, Result
@@ -27,7 +28,8 @@ async def select_page(page: int = Query(1, ge=1, alias="pageNum", description="P
                       size: int = Query(5, gt=0, le=100, alias="pageSize", description="Page size"),
                       username:Optional[str]=Query(None, description="Student username"),
                       name:Optional[str]=Query(None, description="Student name"),
-                      db_session: Session = Depends(get_db_session)):
+                      db_session: Session = Depends(get_db_session),
+                      user_id: str = Depends(auth_handler.auth_required)):
     pageInfo = PageHelper.startPage(page, size)
     student_search=StudentSearch(username=username,name=name)
     student_list = StudentService.select_page(student_search,db_session)
@@ -37,20 +39,20 @@ async def select_page(page: int = Query(1, ge=1, alias="pageNum", description="P
 
 # 新增功能api的实现
 @student_router.post("/add", response_model=ResultModel)
-async def add(student:StudentCreate, db_session: Session = Depends(get_db_session)):
+async def add(student:StudentCreate, db_session: Session = Depends(get_db_session), user_id: str = Depends(auth_handler.auth_required)):
     await StudentService.add_student(student, db_session)
     log.success(f"添加了-学生信息:{student.name}")
     return Result.success()
 
 # 实现编辑功能
 @student_router.put("/update", response_model=ResultModel)
-async def update(student:StudentUpdate,db_session: Session = Depends(get_db_session)):
+async def update(student:StudentUpdate,db_session: Session = Depends(get_db_session), user_id: str = Depends(auth_handler.auth_required)):
     StudentService.update_by_id(student,db_session)
     return Result.success()
 
 # 实现删除功能
 @student_router.delete("/delete/{id}", response_model=ResultModel)
-async def delete(id: int, db_session: Session = Depends(get_db_session)):
+async def delete(id: int, db_session: Session = Depends(get_db_session), user_id: str = Depends(auth_handler.auth_required)):
     StudentService.delete_by_id(id, db_session)
     return Result.success()
 

@@ -5,6 +5,7 @@ from fastapi import APIRouter, Depends
 from fastapi.params import Query
 
 from studentbackend.api import app
+from studentbackend.common.auth import auth_handler
 from studentbackend.common.pageHelper import PageHelper
 from studentbackend.common.result import ResultModel,Result
 from studentbackend.model import get_db_session, Session, grade
@@ -13,7 +14,7 @@ from studentbackend.service.gradeService import GradeService
 
 grade_router = APIRouter(prefix='/grade')
 @grade_router.post('/add',response_model=ResultModel)
-async def add(grade:GradeCreate,db_session:Session=Depends(get_db_session)):
+async def add(grade:GradeCreate,db_session:Session=Depends(get_db_session), user_id: str = Depends(auth_handler.auth_required)):
     GradeService.add_grade(grade,db_session)
     return Result.success()
 
@@ -25,7 +26,8 @@ async def select_page(
         studentName:Optional[str]=Query(None, description="Student name"),
         courseName:Optional[str]=Query(None, description="Course name"),
         studentId:Optional[str]=Query(None, description="Student id"),
-        db_session: Session = Depends(get_db_session)):
+        db_session: Session = Depends(get_db_session),
+        user_id: str = Depends(auth_handler.auth_required)):
     pageInfo=PageHelper.startPage(page,size)
     grade_search:GradeSearch=GradeSearch(studentName=studentName,courseName=courseName,studentId=studentId)
     grade_list=GradeService.select_page(grade_search,db_session)
@@ -33,13 +35,13 @@ async def select_page(
 
 # 实现学生的反馈功能
 @grade_router.put('/update',response_model=ResultModel)
-async def update(grade:GradeUpdate,db_session:Session=Depends(get_db_session)):
+async def update(grade:GradeUpdate,db_session:Session=Depends(get_db_session), user_id: str = Depends(auth_handler.auth_required)):
     GradeService.update_by_id(grade,db_session)
     return Result.success()
 
 # 管理员中学生成绩界面中学生成绩删除功能的实现
 @grade_router.delete("/delete/{id}",response_model=ResultModel)
-async def delete(id:int,db_session:Session=Depends(get_db_session)):
+async def delete(id:int,db_session:Session=Depends(get_db_session), user_id: str = Depends(auth_handler.auth_required)):
     GradeService.delete_by_id(id,db_session)
     return Result.success()
 

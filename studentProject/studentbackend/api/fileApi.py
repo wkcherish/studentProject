@@ -1,12 +1,13 @@
 # 用于实现文件上传功能
 import mimetypes
 from datetime import datetime
-from fastapi import APIRouter, UploadFile
+from fastapi import APIRouter, UploadFile, Depends
 from fastapi.encoders import jsonable_encoder
 from fastapi.responses import StreamingResponse
 from werkzeug.utils import secure_filename
 
 from studentbackend.api import app
+from studentbackend.common.auth import auth_handler
 from studentbackend.common.constant import HOST, PORT
 from studentbackend.common.profile import Profile
 from studentbackend.common.result import ResultModel, Result
@@ -17,7 +18,7 @@ file_router = APIRouter(prefix='/files')
 
 # 实现上传upload
 @file_router.post('/upload',response_model=ResultModel)
-async def upload(file:UploadFile):
+async def upload(file:UploadFile, user_id: str = Depends(auth_handler.auth_required)):
     original_filename = secure_filename(file.filename)
     # 标识当前上传的文件是唯一的，避免上传文件出现重复问题
     timestamp=int(datetime.now().timestamp())

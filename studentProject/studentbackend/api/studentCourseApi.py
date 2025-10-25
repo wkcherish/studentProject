@@ -4,6 +4,7 @@ from fastapi import APIRouter, Depends,Query
 from sentry_sdk.session import Session
 
 from studentbackend.api import app
+from studentbackend.common.auth import auth_handler
 from studentbackend.common.pageHelper import PageHelper
 from studentbackend.common.result import ResultModel, Result
 from studentbackend.model import get_db_session
@@ -14,7 +15,7 @@ from studentbackend.service.studentCourseService import StudentCourseService
 student_course_router = APIRouter(prefix='/studentCourse')
 # 声明这是一个处理HTTP POST 请求的路由
 @student_course_router.post('/add',response_model=ResultModel)
-async def add(student_course:StudentCourseCreate,db_session:Session=Depends(get_db_session)):
+async def add(student_course:StudentCourseCreate,db_session:Session=Depends(get_db_session), user_id: str = Depends(auth_handler.auth_required)):
     StudentCourseService.add_student_course(student_course,db_session)
     return Result.success()
 
@@ -25,7 +26,8 @@ async def select_page(page: int = Query(1, ge=1, alias="pageNum", description="P
                       name: Optional[str] = Query(None, description="Student name"),
                       number: Optional[str] = Query(None, description="Student number"),
                       studentId: Optional[int] = Query(None, description="Student id"),
-                      db_session: Session = Depends(get_db_session)):
+                      db_session: Session = Depends(get_db_session),
+                      user_id: str = Depends(auth_handler.auth_required)):
     pageInfo = PageHelper.startPage(page, size)
     student_course_search = StudentCourseSearch(name=name, number=number, studentId=studentId)
     student_list = StudentCourseService.select_page(student_course_search, db_session)
@@ -33,7 +35,7 @@ async def select_page(page: int = Query(1, ge=1, alias="pageNum", description="P
 
 # 已选课程删除功能的实现
 @student_course_router.delete("/delete/{id}", response_model=ResultModel)
-async def delete(id: int, db_session: Session = Depends(get_db_session)):
+async def delete(id: int, db_session: Session = Depends(get_db_session), user_id: str = Depends(auth_handler.auth_required)):
     StudentCourseService.delete_by_id(id, db_session)
     return Result.success()
 
