@@ -25,9 +25,10 @@
           <el-table-column prop="avatar" label="头像" align="center">
 <!--            按行显示-->
 <!--            :preview-src-list="[scope.row.avatar]"实现预览-->
+<!--            :preview-teleported="true"这个参数保证点击图片时，可以正常实现放大功能，图上是在界面上方的，而不会与界面中的其他内容发生嵌套-->
             <template #default="scope">
               <el-image v-if="scope.row.avatar" :src="scope.row.avatar" :preview-src-list="[scope.row.avatar]"
-              style="width:40px;height:40px;"></el-image>
+              :preview-teleported="true" style="width:40px;height:40px;"></el-image>
             </template>
           </el-table-column>
           <el-table-column label="操作" align="center">
