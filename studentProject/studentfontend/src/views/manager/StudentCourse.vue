@@ -11,7 +11,7 @@
     <div class="card" style="margin-bottom: 10px">
       <div>
         <el-table :data="data.tableData" stripe style="width: 100%">
-          <el-table-column prop="id" label="ID" width="80"/>
+          <el-table-column prop="id" label="ID" width="80" align="center"/>
           <el-table-column prop="name" label="课程名称" align="center"/>
           <el-table-column prop="number" label="课程编号" align="center"/>
           <el-table-column prop="student.name" label="学生名称" align="center"/>
