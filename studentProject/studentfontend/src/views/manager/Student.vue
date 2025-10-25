@@ -99,7 +99,7 @@
 import {reactive,ref} from "vue"
 import {Search} from "@element-plus/icons-vue"
 import request from "@/utils/request"
-import {ElMessage} from "element-plus"
+import {ElMessage, ElMessageBox} from "element-plus"
 
 // reactive()是vue的一个响应式函数
 const data = reactive({
@@ -145,9 +145,9 @@ const reset = ()=>{
 
 const rules=reactive({
   username:[
-    {required:true,message:'请输入学生学号',trigger:blur}],
+    {required:true,message:'请输入学生学号',trigger:'blur'}],
   password:[
-    {required:true,message:'请输入密码',trigger:blur}]
+    {required:true,message:'请输入密码',trigger:'blur'}]
 })
 
 const formRef = ref()

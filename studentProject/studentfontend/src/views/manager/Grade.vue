@@ -1,10 +1,11 @@
 <template>
   <div>
     <div class="card" style="margin-bottom: 10px">
-      <el-input @input="load" style="width: 260px" v-model="data.courseName"
+      <el-input style="width: 260px" v-model="data.courseName"
                 placeholder="请输入要查询的课程名称" :prefix-icon="Search"/>
-      <el-input @input="load" style="margin-left:10px; width: 260px" v-model="data.studentName"
+      <el-input  style="margin-left:10px; width: 260px" v-model="data.studentName"
                 placeholder="请输入要查询的学生名称" :prefix-icon="Search"/>
+      <el-button type="info" plain style="margin: 0 0 0 10px" @click="load">查询</el-button>
       <el-button type="info" plain style="margin: 0 0 0 10px" @click="reset">重置</el-button>
     </div>
 
@@ -20,8 +21,11 @@
           <el-table-column label="操作" align="center" width="160" >
             <template #default="scope">
               <div style="display: flex; gap: 5px; justify-content: center;">
-                <el-button type="danger" size="small" plain @click="del(scope.row.id)" v-if="user.role==='ADMIN'">删除</el-button>
-                <el-button type="primary" size="small" plain @click="setFeedback(scope.row)"
+                <el-button type="primary" size="small" plain @click="handleEdit(scope.row)"
+                           v-if="user.role==='ADMIN'">编辑</el-button>
+                <el-button type="danger" size="small" plain @click="del(scope.row.id)"
+                           v-if="user.role==='ADMIN'">删除</el-button>
+                <el-button type="primary" size="small" plain @click="handleEdit(scope.row)"
                 v-if="user.role==='STUDENT'">评价</el-button>
               </div>
             </template>
@@ -39,7 +43,13 @@
 <!--    评分表单-->
     <el-dialog v-model="data.formVisible" title="反馈信息" width="35%">
       <el-form :model="data.form" label-width="100px" label-position="right" style="padding-right: 40px">
-        <el-form-item label="反馈">
+        <el-form-item label="分数" v-if="data.user.role==='ADMIN'">
+          <el-input v-model="data.form.score" autocomplete="off" />
+        </el-form-item>
+        <el-form-item label="教师评语" v-if="data.user.role==='ADMIN'">
+          <el-input type="textarea" v-model="data.form.comment" autocomplete="off" />
+        </el-form-item>
+        <el-form-item label="学生评价" v-if="data.user.role==='STUDENT'">
           <el-input type="textarea" v-model="data.form.feedback" autocomplete="off" />
         </el-form-item>
       </el-form>
@@ -51,9 +61,6 @@
         </span>
       </template>
     </el-dialog>
-
-
-
   </div>
 </template>
 
@@ -122,7 +129,7 @@ const reset = () => {
 
 const del = (id) => {
   ElMessageBox.confirm('删除后内容将无法恢复，您确认删除嘛？', '删除确认', {type: 'warning'}).then(res => {
-    request.delete('/studentCourse/delete/' + id).then(res => {
+    request.delete('/grade/delete/' + id).then(res => {
       if (res.code === '200') {
         ElMessage.success('操作成功')
         load()
@@ -141,7 +148,7 @@ const del = (id) => {
 }
 
 // 学生进行评价
-const setFeedback= row=>{
+const handleEdit= row=>{
   // 弹窗
   data.formVisible = true
   data.form=JSON.parse(JSON.stringify(row))

@@ -1,10 +1,11 @@
 <template>
   <div>
     <div class="card" style="margin-bottom: 10px">
-      <el-input @input="load" style="width: 260px" v-model="data.name" placeholder="请输入要查询的课程名称"
+      <el-input style="width: 260px" v-model="data.name" placeholder="请输入要查询的课程名称"
                 :prefix-icon="Search"/>
-      <el-input @input="load" style="margin-left:10px; width: 260px" v-model="data.number"
+      <el-input  style="margin-left:10px; width: 260px" v-model="data.number"
                 placeholder="请输入课程编号" :prefix-icon="Search"/>
+      <el-button type="info" plain style="margin: 0 0 0 10px" @click="load">查询</el-button>
       <el-button type="info" plain style="margin: 0 0 0 10px" @click="reset">重置</el-button>
     </div>
 

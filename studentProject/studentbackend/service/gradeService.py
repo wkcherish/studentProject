@@ -49,9 +49,17 @@ class GradeService:
         db_session.commit()
         return exist_grade
 
+    # 实现学生成绩界面的删除功能
+    @staticmethod
+    def delete_by_id(id:int,db_session:Session):
+        exist_grade:Grade=check_grade_exist(id,db_session)
+        db_session.delete(exist_grade)
+        db_session.commit()
+        return exist_grade
+
 # 定义检查当前成绩表是否存在
 def check_grade_exist(grade_int:int,db_session:Session):
-    qquery=select(Grade).where(Grade.id==grade_int)
+    query=select(Grade).where(Grade.id==grade_int)
     exist_grade:Grade=db_session.execute(query).scalar()
     if not exist_grade:
         raise GradeNotExistException('成绩记录不存在')
